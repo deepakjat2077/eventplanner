@@ -1,0 +1,7 @@
+# The admin PHP files are only ever included by index.php — block direct
+# requests to them. The /admin/... URLs themselves are NOT blocked here:
+# they are virtual paths handled by the front controller.
+<FilesMatch "\.php$">
+    Require all denied
+</FilesMatch>
+Options -Indexes

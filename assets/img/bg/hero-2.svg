@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Decorative palace and lake artwork">
+  <defs>
+    <linearGradient id="dusk" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#25101a"/>
+      <stop offset="48%" stop-color="#4a2232"/>
+      <stop offset="100%" stop-color="#7a3a4c"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="78%" cy="58%" r="38%">
+      <stop offset="0" stop-color="#f1c37a" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#f1c37a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2dcb0"/>
+      <stop offset="100%" stop-color="#a97f3c"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e0d15" stop-opacity=".2"/>
+      <stop offset="100%" stop-color="#1a0a11" stop-opacity=".9"/>
+    </linearGradient>
+    <linearGradient id="fade2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1d0b12" stop-opacity=".9"/>
+      <stop offset="62%" stop-color="#1d0b12" stop-opacity=".15"/>
+      <stop offset="100%" stop-color="#1d0b12" stop-opacity=".35"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#dusk)"/>
+  <circle cx="1248" cy="522" r="110" fill="#f0c583" opacity=".30"/>
+  <rect width="1600" height="900" fill="url(#sun)"/>
+
+  <!-- palace skyline -->
+  <g fill="none" stroke="url(#g2)" stroke-width="2.5" opacity=".75">
+    <path d="M760 620V470c0-40 32-72 72-72s72 32 72 72v150"/>
+    <path d="M940 620V430c0-56 46-102 102-102s102 46 102 102v190"/>
+    <path d="M1180 620V492c0-34 28-62 62-62s62 28 62 62v128"/>
+    <path d="M1340 620V520c0-28 22-50 50-50s50 22 50 50v100"/>
+    <path d="M832 398v-30l14 22h-28zM1042 328v-34l16 26h-32zM1242 430v-26l12 20h-24zM1390 470v-24l12 20h-24z"/>
+    <path d="M744 620h720" stroke-width="3"/>
+    <g stroke-width="1.2" opacity=".55">
+      <path d="M980 620V500h124v120M1012 620v-70h60v70"/>
+      <path d="M790 620v-96h84v96"/>
+      <path d="M1200 620v-78h84v78"/>
+    </g>
+  </g>
+
+  <!-- water line + reflections -->
+  <rect y="620" width="1600" height="280" fill="url(#water)"/>
+  <g stroke="#e6bd7c" stroke-opacity=".20" stroke-width="2">
+    <path d="M760 660h380M820 700h300M880 740h210M940 780h120"/>
+  </g>
+
+  <!-- boat -->
+  <g opacity=".5" stroke="#edc98c" stroke-width="2.4" fill="none">
+    <path d="M520 700q50 32 100 0z"/>
+    <path d="M570 700v-48M570 652l40 20-40 18z"/>
+  </g>
+
+  <!-- diyas floating -->
+  <g fill="#f7dca6">
+    <circle cx="420" cy="770" r="4" opacity=".75"/><circle cx="500" cy="812" r="3.4" opacity=".6"/>
+    <circle cx="610" cy="788" r="4.4" opacity=".7"/><circle cx="700" cy="840" r="3" opacity=".5"/>
+    <circle cx="330" cy="820" r="3.6" opacity=".55"/>
+  </g>
+
+  <!-- foreground foliage -->
+  <g fill="#1c0a11" opacity=".55">
+    <path d="M0 900V690q70 20 112 76t60 134z"/>
+    <path d="M1600 900V740q-90 26-134 80t-50 80z"/>
+  </g>
+
+  <rect width="1600" height="900" fill="url(#fade2)"/>
+</svg>

@@ -1,0 +1,21 @@
+# ---------------------------------------------------------------- local config
+# config.php holds the database password for whichever server it sits on.
+# Copy config/config.example.php to config/config.php and edit it there.
+config/config.php
+
+# ------------------------------------------------------------- user uploads
+# Photos and videos the admin uploads belong to the site, not to the source.
+assets/uploads/*
+!assets/uploads/.gitkeep
+
+# -------------------------------------------------------------------- noise
+*.log
+*.bak
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+__pycache__/
+*.pyc

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Decorative wedding mandap artwork">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a1119"/>
+      <stop offset="55%" stop-color="#43202f"/>
+      <stop offset="100%" stop-color="#6b3246"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="72%" cy="42%" r="52%">
+      <stop offset="0" stop-color="#e8b96a" stop-opacity=".40"/>
+      <stop offset="60%" stop-color="#c08a52" stop-opacity=".12"/>
+      <stop offset="100%" stop-color="#2a1119" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0d9a8"/>
+      <stop offset="100%" stop-color="#b08540"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#1d0b12" stop-opacity=".85"/>
+      <stop offset="60%" stop-color="#1d0b12" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+
+  <!-- hanging bulbs -->
+  <g stroke="#d9ad63" stroke-opacity=".35" fill="none">
+    <path d="M0 70q400 150 800 60T1600 40"/>
+    <path d="M0 140q380 170 790 80T1600 110"/>
+  </g>
+  <g fill="#f3d79a">
+    <circle cx="140" cy="118" r="5" opacity=".75"/><circle cx="300" cy="150" r="4" opacity=".6"/>
+    <circle cx="470" cy="168" r="6" opacity=".8"/><circle cx="640" cy="172" r="4" opacity=".55"/>
+    <circle cx="820" cy="158" r="5" opacity=".7"/><circle cx="990" cy="130" r="4" opacity=".5"/>
+    <circle cx="1160" cy="104" r="6" opacity=".75"/><circle cx="1330" cy="80" r="4" opacity=".55"/>
+    <circle cx="1490" cy="62" r="5" opacity=".65"/>
+    <circle cx="220" cy="196" r="4" opacity=".45"/><circle cx="560" cy="236" r="5" opacity=".5"/>
+    <circle cx="900" cy="228" r="4" opacity=".45"/><circle cx="1250" cy="182" r="5" opacity=".5"/>
+  </g>
+
+  <!-- mandap arch -->
+  <g transform="translate(1080 210)" fill="none" stroke="url(#gold)" stroke-width="3" opacity=".9">
+    <path d="M0 520V250C0 112 112 0 250 0s250 112 250 250v270" stroke-opacity=".85"/>
+    <path d="M34 520V252c0-119 97-216 216-216s216 97 216 216v268" stroke-width="1.5" stroke-opacity=".5"/>
+    <path d="M250 36v-36M250 0l16 26h-32z" stroke-width="2"/>
+    <g stroke-width="1.2" stroke-opacity=".45">
+      <path d="M70 250q180-120 360 0"/>
+      <path d="M100 320q150-96 300 0"/>
+      <path d="M130 390q120-76 240 0"/>
+    </g>
+  </g>
+
+  <!-- pillars -->
+  <g fill="#d9ad63" opacity=".22">
+    <rect x="1076" y="700" width="22" height="200" rx="6"/>
+    <rect x="1562" y="700" width="22" height="200" rx="6"/>
+  </g>
+
+  <!-- floral garland, bottom left -->
+  <g opacity=".5">
+    <g fill="#e5bd78">
+      <circle cx="60" cy="860" r="22" opacity=".30"/><circle cx="118" cy="824" r="15" opacity=".26"/>
+      <circle cx="176" cy="872" r="19" opacity=".22"/><circle cx="238" cy="836" r="12" opacity=".2"/>
+      <circle cx="300" cy="880" r="16" opacity=".18"/>
+    </g>
+    <path d="M-10 900q120-70 250-28t260-6" fill="none" stroke="#e5bd78" stroke-opacity=".28" stroke-width="2"/>
+  </g>
+
+  <!-- petals -->
+  <g fill="#f0cf96" opacity=".30">
+    <ellipse cx="400" cy="330" rx="7" ry="3.4" transform="rotate(24 400 330)"/>
+    <ellipse cx="520" cy="470" rx="6" ry="3" transform="rotate(-18 520 470)"/>
+    <ellipse cx="300" cy="560" rx="8" ry="3.6" transform="rotate(42 300 560)"/>
+    <ellipse cx="700" cy="300" rx="6" ry="2.8" transform="rotate(-30 700 300)"/>
+    <ellipse cx="880" cy="520" rx="7" ry="3.2" transform="rotate(12 880 520)"/>
+  </g>
+
+  <rect width="1600" height="900" fill="url(#fade)"/>
+</svg>

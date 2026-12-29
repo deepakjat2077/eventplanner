@@ -1,0 +1,70 @@
+# =====================================================================
+#  Clean URLs — no .php extension anywhere
+# =====================================================================
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # No RewriteBase on purpose: this file then works both at the domain
+    # root and inside a sub-folder such as /eventplanner/
+
+    # Strip a trailing slash (but never on a real directory such as the app
+    # root). The target is taken from REQUEST_URI: a relative substitution
+    # would be resolved against the filesystem path and produce a broken
+    # redirect like /C:/xampp/htdocs/...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} ^(.+)/$
+    RewriteRule ^ %1 [R=301,L]
+
+    # If someone types /about.php, send them to /about
+    RewriteCond %{THE_REQUEST} \s/+(.*?)\.php[\s?] [NC]
+    RewriteRule ^ /%1 [R=301,L]
+
+    # Never rewrite real files (css, js, images, uploads).
+    # Directories are deliberately NOT excluded: /admin is a real folder but
+    # must still be handled by the front controller.
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteRule ^ - [L]
+
+    # Everything else goes through the front controller
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# ------------------------------------------------------- block direct access
+<FilesMatch "\.(sql|md|log|ini|json|lock|py|sh)$">
+    Require all denied
+</FilesMatch>
+
+# Build-time helpers (the artwork generator); nothing here is served.
+<IfModule mod_alias.c>
+    RedirectMatch 403 ^/.*/tools/.*$
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+</IfModule>
+
+# ---------------------------------------------------------------- compression
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json image/svg+xml
+</IfModule>
+
+# --------------------------------------------------------------------- cache
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg      "access plus 1 month"
+    ExpiresByType image/png       "access plus 1 month"
+    ExpiresByType image/webp      "access plus 1 month"
+    ExpiresByType image/svg+xml   "access plus 1 month"
+    ExpiresByType text/css        "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+</IfModule>
+
+DirectoryIndex index.php
+Options -Indexes
+
+# Without this Apache answers /admin with a 301 to /admin/ before the front
+# controller ever sees it. The router handles /admin itself.
+<IfModule mod_dir.c>
+    DirectorySlash Off
+</IfModule>
