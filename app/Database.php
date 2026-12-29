@@ -17,12 +17,27 @@ final class Database
 
         $dsn = sprintf('mysql:host=%s;port=%s;dbname=%s;charset=%s', DB_HOST, DB_PORT, DB_NAME, DB_CHARSET);
 
+        $options = [
+            PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            PDO::ATTR_EMULATE_PREPARES   => false,
+        ];
+
+        // Managed MySQL (Aiven, TiDB Cloud, Clever Cloud, Azure) refuses
+        // plaintext connections. Set DB_SSL=true to connect over TLS; point
+        // DB_SSL_CA at the provider's certificate when you have one, which is
+        // the only form that actually authenticates the server. Without a CA
+        // the traffic is still encrypted, but the server is not verified.
+        if (DB_SSL) {
+            if (DB_SSL_CA !== '' && is_file(DB_SSL_CA)) {
+                $options[PDO::MYSQL_ATTR_SSL_CA] = DB_SSL_CA;
+            } else {
+                $options[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = false;
+            }
+        }
+
         try {
-            self::$pdo = new PDO($dsn, DB_USER, DB_PASS, [
-                PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
-                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-                PDO::ATTR_EMULATE_PREPARES   => false,
-            ]);
+            self::$pdo = new PDO($dsn, DB_USER, DB_PASS, $options);
         } catch (PDOException $e) {
             if (APP_DEBUG) {
                 exit('<h2>Database connection failed</h2><p>' . htmlspecialchars($e->getMessage()) . '</p>'

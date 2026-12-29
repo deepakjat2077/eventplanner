@@ -103,7 +103,13 @@ Environment variables to add (from your MySQL provider):
 | `DB_NAME` | `eventplanner` |
 | `DB_USER` | `avnadmin` |
 | `DB_PASS` | *the provider's password* |
+| `DB_SSL` | `true` — managed MySQL refuses plaintext |
 | `APP_DEBUG` | `false` |
+
+With `DB_SSL=true` the connection is encrypted but the server is not
+authenticated. To verify it properly, download the provider's CA certificate,
+add it to the repo (or as a Render *Secret File*), and point `DB_SSL_CA` at
+its path.
 
 `config/config.php` reads all of these, so nothing in the repo has to change.
 

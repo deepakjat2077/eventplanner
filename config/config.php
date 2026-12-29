@@ -39,6 +39,14 @@ defined('DB_PASS')    || define('DB_PASS',    config_env('DB_PASS', ''));
 defined('DB_PORT')    || define('DB_PORT',    config_env('DB_PORT', '3306'));
 defined('DB_CHARSET') || define('DB_CHARSET', config_env('DB_CHARSET', 'utf8mb4'));
 
+// TLS for the database connection. Off for a local XAMPP socket; managed
+// providers require it. DB_SSL_CA is a path to the provider's CA file.
+defined('DB_SSL') || define(
+    'DB_SSL',
+    filter_var(config_env('DB_SSL', 'false'), FILTER_VALIDATE_BOOL)
+);
+defined('DB_SSL_CA') || define('DB_SSL_CA', config_env('DB_SSL_CA', ''));
+
 // ------------------------------------------------------------------- debug
 // Defaults to off; set APP_DEBUG=true locally to see errors on screen.
 defined('APP_DEBUG') || define(
