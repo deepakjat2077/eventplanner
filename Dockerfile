@@ -6,13 +6,35 @@ FROM php:8.2-apache
 
 # pdo_mysql and gd are the two extensions the app needs that are not already
 # in the base image; mbstring and fileinfo are built in.
-RUN apt-get update \
- && apt-get install -y --no-install-recommends \
-      libpng-dev libjpeg62-turbo-dev libfreetype6-dev \
- && docker-php-ext-configure gd --with-freetype --with-jpeg \
- && docker-php-ext-install -j"$(nproc)" pdo_mysql gd \
- && apt-get purge -y --auto-remove libpng-dev libjpeg62-turbo-dev libfreetype6-dev \
- && rm -rf /var/lib/apt/lists/*
+#
+# The apt-mark dance is the pattern the official PHP images use. Building gd
+# needs -dev packages, but plainly purging them with --auto-remove takes the
+# runtime libraries (libpng, libjpeg, libfreetype) with them: dpkg has no idea
+# the freshly compiled gd.so links against those. So: remember what was
+# manually installed, build, then read the real linkage out of the built .so
+# files and mark those libraries manual before purging the rest.
+RUN set -eux; \
+    savedAptMark="$(apt-mark showmanual)"; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends \
+        libpng-dev libjpeg62-turbo-dev libfreetype6-dev; \
+    docker-php-ext-configure gd --with-freetype --with-jpeg; \
+    docker-php-ext-install -j"$(nproc)" pdo_mysql gd; \
+    apt-mark auto '.*' > /dev/null; \
+    [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; \
+    ldd "$(php -r 'echo ini_get("extension_dir");')"/*.so \
+        | awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) next; \
+                      gsub("^/(usr/)?", "", so); printf "*%s\n", so }' \
+        | sort -u \
+        | xargs -r dpkg-query --search 2>/dev/null \
+        | cut -d: -f1 \
+        | sort -u \
+        | xargs -r apt-mark manual > /dev/null; \
+    apt-get purge -y --auto-remove \
+        -o APT::AutoRemove::RecommendsImportant=false; \
+    rm -rf /var/lib/apt/lists/*; \
+    php -m | grep -qx gd; \
+    php -m | grep -qx pdo_mysql
 
 RUN a2enmod rewrite headers expires deflate
 
