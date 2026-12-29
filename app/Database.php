@@ -29,9 +29,31 @@ final class Database
         // the only form that actually authenticates the server. Without a CA
         // the traffic is still encrypted, but the server is not verified.
         if (DB_SSL) {
-            if (DB_SSL_CA !== '' && is_file(DB_SSL_CA)) {
-                $options[PDO::MYSQL_ATTR_SSL_CA] = DB_SSL_CA;
+            // mysqlnd only negotiates TLS when an SSL option is actually set,
+            // and MYSQL_ATTR_SSL_VERIFY_SERVER_CERT on its own does not count:
+            // it needs a CA file. When DB_SSL_CA is not given, fall back to the
+            // system trust store -- the managed providers' certificates chain
+            // to a public CA, so this verifies the server properly.
+            $ca = DB_SSL_CA;
+            if ($ca === '' || !is_file($ca)) {
+                $ca = '';
+                foreach ([
+                    '/etc/ssl/certs/ca-certificates.crt', // Debian, Ubuntu, Alpine
+                    '/etc/pki/tls/certs/ca-bundle.crt',   // RHEL, Fedora
+                    '/etc/ssl/cert.pem',                  // BSD, macOS
+                ] as $bundle) {
+                    if (is_file($bundle)) {
+                        $ca = $bundle;
+                        break;
+                    }
+                }
+            }
+
+            if ($ca !== '') {
+                $options[PDO::MYSQL_ATTR_SSL_CA] = $ca;
             } else {
+                // No trust store to be found. Encrypt anyway rather than fall
+                // back to plaintext, which managed MySQL refuses outright.
                 $options[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = false;
             }
         }

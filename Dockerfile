@@ -36,6 +36,14 @@ RUN set -eux; \
     php -m | grep -qx gd; \
     php -m | grep -qx pdo_mysql
 
+# TLS to a managed MySQL needs a CA bundle to verify the server against.
+# Installed on its own line so the purge above can never take it with it.
+RUN set -eux; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends ca-certificates; \
+    rm -rf /var/lib/apt/lists/*; \
+    test -s /etc/ssl/certs/ca-certificates.crt
+
 RUN a2enmod rewrite headers expires deflate
 
 # The app ships .htaccess files (routing, and the rules that keep config/,
