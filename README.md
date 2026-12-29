@@ -15,17 +15,21 @@ step — plain PHP 8 and MySQL/MariaDB, so it runs on any shared hosting or XAMP
 2. Start **Apache** and **MySQL** from the XAMPP Control Panel.
 3. Open <http://localhost/phpmyadmin> → **Import** → choose `database.sql` → Go.
    (Or from a terminal: `mysql -u root -p --default-character-set=utf8mb4 < database.sql` — the charset flag matters on Windows, otherwise ₹ and — are imported mangled.)
-4. Create your config file — it is not in the repository, because it holds the
-   database password for whichever server it sits on:
+4. Nothing to configure — `config/config.php` defaults to XAMPP's own settings
+   (`root`, empty password, database `eventplanner`).
+5. Visit <http://localhost/eventplanner/>
 
-   ```
-   copy config\config.example.php config\config.php
-   ```
+To point this machine at a different database, or to switch debug output on,
+copy the example override; it is git-ignored, so your password stays local:
 
-5. Open `config/config.php` and set `DB_USER` / `DB_PASS`. On XAMPP the
-   defaults (`root` with an empty password) already work. Set `APP_DEBUG` to
-   `false` on the live server.
-6. Visit <http://localhost/eventplanner/>
+```
+copy config\config.local.example.php config\config.local.php
+```
+
+On a server, set the same values as environment variables instead
+(`DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS`, `DB_SSL`) — see
+section 2b. Settings resolve in that order: the local override wins, then
+environment variables, then the XAMPP defaults.
 
 The base URL is detected automatically, so the site works at the domain root
 and inside a sub-folder without any change.
