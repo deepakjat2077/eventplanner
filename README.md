@@ -72,6 +72,53 @@ location ~* ^/assets/uploads/.*\.(php|phtml|pl|py|sh)$ { deny all; }
 
 ---
 
+## 2b. Deploying with Docker (Render, Fly, any container host)
+
+Render has no native PHP runtime, so the repo ships a `Dockerfile` based on
+`php:8.2-apache`. It installs `pdo_mysql` and `gd`, enables `mod_rewrite`,
+turns on `AllowOverride All` so the `.htaccess` files are honoured, and makes
+Apache listen on the `$PORT` the host assigns.
+
+**The database is separate.** Render only offers PostgreSQL, and this app is
+MySQL throughout (`AUTO_INCREMENT`, `ENGINE=InnoDB`, `ON DUPLICATE KEY UPDATE`,
+an `information_schema` lookup, and a `mysql:` PDO DSN). You need a MySQL
+server somewhere else — Aiven, PlanetScale, Railway and Clever Cloud all have
+one — and then import `database.sql` into it.
+
+Settings for the Render service:
+
+| Field | Value |
+|---|---|
+| Language | **Docker** (not Python) |
+| Branch | `main` |
+| Root Directory | *leave empty* |
+| Dockerfile Path | `./Dockerfile` |
+
+Environment variables to add (from your MySQL provider):
+
+| Key | Example |
+|---|---|
+| `DB_HOST` | `mysql-xxxx.aivencloud.com` |
+| `DB_PORT` | `3306` |
+| `DB_NAME` | `eventplanner` |
+| `DB_USER` | `avnadmin` |
+| `DB_PASS` | *the provider's password* |
+| `APP_DEBUG` | `false` |
+
+`config/config.php` reads all of these, so nothing in the repo has to change.
+
+**Two limits worth knowing before you rely on this:**
+
+- **Uploads do not survive a deploy.** A container's filesystem is wiped each
+  time, so photos uploaded through the admin panel disappear. Mount a
+  persistent disk at `/var/www/html/assets/uploads` (a paid add-on), or move
+  uploads to object storage.
+- A container host plus a managed MySQL costs more than shared hosting. For a
+  plain PHP + MySQL site, cPanel-style hosting needs no Docker and no code
+  change — upload the files, import `database.sql`, set the credentials.
+
+---
+
 ## 3. What the admin panel manages
 
 | Screen | What it does |

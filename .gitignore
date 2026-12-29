@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------- local config
-# config.php holds the database password for whichever server it sits on.
-# Copy config/config.example.php to config/config.php and edit it there.
-config/config.php
+# config.php itself carries no credentials (it reads env vars), so it is
+# tracked. Only the optional per-machine override is kept out.
+config/config.local.php
 
 # ------------------------------------------------------------- user uploads
 # Photos and videos the admin uploads belong to the site, not to the source.

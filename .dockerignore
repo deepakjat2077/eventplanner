@@ -1,0 +1,12 @@
+.git
+.gitignore
+.gitattributes
+.github
+tools/
+README.md
+config/config.local.php
+config/config.local.example.php
+*.bak
+*.log
+__pycache__/
+*.pyc

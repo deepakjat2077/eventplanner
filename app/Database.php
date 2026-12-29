@@ -15,7 +15,7 @@ final class Database
             return self::$pdo;
         }
 
-        $dsn = sprintf('mysql:host=%s;dbname=%s;charset=%s', DB_HOST, DB_NAME, DB_CHARSET);
+        $dsn = sprintf('mysql:host=%s;port=%s;dbname=%s;charset=%s', DB_HOST, DB_PORT, DB_NAME, DB_CHARSET);
 
         try {
             self::$pdo = new PDO($dsn, DB_USER, DB_PASS, [
